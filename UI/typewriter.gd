@@ -26,6 +26,8 @@ var elapsed_time : float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	current_state = state.idle
+	set_process(false)
 	appear_delay = 1/cps
 	current_state = state.idle
 
@@ -40,11 +42,13 @@ func start(rich_text_label : RichTextLabel) -> void:
 	current_state = state.playing
 	elapsed_time = 0
 	animation_started.emit()
+	set_process(true)
 		
 func stop() -> void:
 	label.visible_characters = -1
 	current_state = state.idle
 	animation_finished.emit()
+	set_process(false)
 	
 func pause() -> void:
 	current_state = state.paused
@@ -53,6 +57,7 @@ func unpause() -> void:
 	
 func _process(delta: float) -> void:
 	if current_state == state.playing:
+		#print_debug(current_state)
 		elapsed_time += delta
 	
 		#prints(elapsed_time, appear_delay)
@@ -72,7 +77,6 @@ func _process(delta: float) -> void:
 					#% [current_character_index, label.visible_characters])
 			
 			elapsed_time -= appear_delay
-			
 			
 			match label.text[current_character_index]:
 				",":

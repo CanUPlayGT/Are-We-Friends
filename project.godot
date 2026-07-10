@@ -15,6 +15,10 @@ run/main_scene="res://main/game.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SignalBus="*uid://cnuodj3m4770"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2

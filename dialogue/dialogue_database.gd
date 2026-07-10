@@ -1,17 +1,15 @@
-extends Node
+extends RefCounted
 class_name DialogueDatabase
-
-@export_file("*.json", "*.csv") var file_path : String
 
 var dialogue_table : Array #2D Array
 
 #Map table header to array index 
 enum header{
 	id,
+	event,
 	speaker,
 	line,
 	frame,
-	jump_to,
 	option_1,
 	jump_to_1,
 	option_2,
@@ -19,26 +17,40 @@ enum header{
 	option_3,
 	jump_to_3,
 	option_4,
-	jump_to_4,
-	sfx,
-	vfx 
+	jump_to_4
 }
 
 var total_column : int = header.size()
 
 var last_id : int = 0
 
+func _init(file_path : String) -> void:
+	if not FileAccess.file_exists(file_path):
+		printerr("File not found: %s" % file_path)
+		return
+	var file : FileAccess = FileAccess.open(file_path, FileAccess.READ)
+	if FileAccess.get_open_error() != Error.OK:
+		printerr("Error opening dialogue file")
+		return
+	if file_path.get_extension() == "json":
+		dialogue_table = load_dialogue_json(file)
+	elif file_path.get_extension() == "csv":
+		dialogue_table = load_dialogue_csv(file)
+	else:
+		print_debug("Error: Wrong dialogue file format")
+	if dialogue_table: last_id = dialogue_table.back()[header.id] as int
+		
 func get_dialogue_line(index : int ) -> DialogueLine:
-	#Convert array of data into DialogueLine object
 	
+	#Convert array of data into DialogueLine object
 	var dialogue_line := DialogueLine.new()
 	var row : Array = dialogue_table[index]
 	
 	dialogue_line.id = row[header.id] as int
+	dialogue_line.event = row[header.event] as String
 	dialogue_line.speaker = row[header.speaker] as String
 	dialogue_line.line = row[header.line] as String
 	dialogue_line.frame = row[header.frame] as int
-	dialogue_line.transition_to = row[header.jump_to] as int
 	dialogue_line.option_1 = row[header.option_1] as String
 	dialogue_line.jump_to_1 = row[header.jump_to_1] as int
 	dialogue_line.option_2 = row[header.option_2] as String
@@ -50,23 +62,6 @@ func get_dialogue_line(index : int ) -> DialogueLine:
 	
 	return dialogue_line
 	
-func _ready() -> void:
-	if not FileAccess.file_exists(file_path):
-		printerr("File not found: %s" % file_path)
-		return
-	var file : FileAccess = FileAccess.open(file_path, FileAccess.READ)
-	if FileAccess.get_open_error() != Error.OK:
-		printerr("Error opening dialogue file")
-		return
-	if file_path.get_extension() == "json":
-		dialogue_table = load_dialogue_json(file)
-		last_id = dialogue_table.pop_back()[header.id] as int
-	elif file_path.get_extension() == "csv":
-		dialogue_table = load_dialogue_csv(file)
-		last_id = dialogue_table.pop_back()[header.id] as int
-	else:
-		print_debug("Error: Wrong dialogue file format")
-		
 func load_dialogue_json(file : FileAccess) -> Array:
 	var json := JSON.new()
 	var content : Array
@@ -80,17 +75,19 @@ func load_dialogue_csv(file : FileAccess) -> Array :
 	file.get_csv_line() #discard the first line (the header in a table)
 	
 	#Read every line
-	var content := []
-	var buffer := []
+	var array := []
+	var line := []
 	while file.get_position() < file.get_length():
-		#check if a line is empty first
-		buffer = file.get_csv_line()
-		if buffer[0] == "":
+		#print("position: %s, length: %s" % [file.get_position(), file.get_length()])
+		#don't retrieve line that has no ID
+		line = file.get_csv_line()
+		#print_debug(line)
+		if line[header.id] == "":
 			continue
 			
-		content.append(buffer) 
+		array.append(line) 
 		
-	#print(content)
+	#print(array)
 		
-	return content
+	return array
 		

@@ -46,6 +46,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="CanvasLayer/RichTextLabel" unique_id=1087404352]
+rect = Rect2(0, 0, 1280, 984)
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=753803724]
 stream = ExtResource("2_djn43")
 autoplay = true
