@@ -31,12 +31,11 @@ bbcode_enabled = true
 text = "[font_size={72}]Ending 2[/font_size]
 
 
-[font_size={64}]Are we still friend?[/font_size]
+[font_size={64}]Are we still friends?[/font_size]
 
 
 Programmer		Candra Wijaya
 Storywriter		Candra Wijaya
-
 
 Thanks for playing!"
 scroll_active = false

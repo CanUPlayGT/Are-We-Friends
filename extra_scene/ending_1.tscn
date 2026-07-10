@@ -28,15 +28,14 @@ size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
-text = "[font_size={72}]Ending 1[/font_size]
+text = "[font_size={72}]Ending 2[/font_size]
 
 
-[font_size={64}]We are still friend...[/font_size]
+[font_size={64}]We are still friends...[/font_size]
 
 
 Programmer		Candra Wijaya
 Storywriter		Candra Wijaya
-
 
 Thanks for playing!"
 scroll_active = false

@@ -1,4 +1,5 @@
 extends Node2D
+class_name ending_scene
 
 @onready var rtlabel : RichTextLabel = $CanvasLayer/RichTextLabel
 @onready var notifier : VisibleOnScreenNotifier2D = $CanvasLayer/RichTextLabel/VisibleOnScreenNotifier2D
