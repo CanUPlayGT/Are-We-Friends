@@ -6,9 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://bxe37bte3lawj" path="res://extra_scene/transition_scene.tscn" id="5_gee14"]
 [ext_resource type="Script" uid="uid://df7361qp0hlvl" path="res://environment/environment.gd" id="5_p57ef"]
 [ext_resource type="Texture2D" uid="uid://bde64v6aprh2k" path="res://environment/single bedroom.jpg" id="7_gee14"]
-[ext_resource type="Texture2D" uid="uid://we648l3uimow" path="res://environment/PlaceholderPal1.png" id="7_u5sy4"]
-[ext_resource type="Texture2D" uid="uid://cmse35w1f8okv" path="res://environment/PlaceholderPal4.png" id="8_v3ojx"]
+[ext_resource type="Texture2D" uid="uid://dwhg8sa7y7dvj" path="res://environment/Andre.png" id="7_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://cxlfxrp5ltu26" path="res://environment/Andre_mad.png" id="8_0coyo"]
+[ext_resource type="Texture2D" uid="uid://bs310bkpmqjl6" path="res://environment/Andre_excited.png" id="8_p6qvs"]
+[ext_resource type="Texture2D" uid="uid://ckwyrmgn8t30l" path="res://environment/Bagas.png" id="8_v3ojx"]
 [ext_resource type="Script" uid="uid://budwcfmjlxx4w" path="res://UI/camera_shake.gd" id="9_0tnpc"]
+[ext_resource type="Texture2D" uid="uid://b7v2jajuhkpta" path="res://environment/Andre_sad.png" id="9_p6qvs"]
+[ext_resource type="Texture2D" uid="uid://bhoh2smb028l6" path="res://environment/Andre_surprised.png" id="10_bc3cr"]
 [ext_resource type="AudioStream" uid="uid://di508hv8a4qx6" path="res://sound/10-Welcome Home.mp3" id="11_dinhu"]
 [ext_resource type="Script" uid="uid://xqljskptgob6" path="res://sound/sfx_player.gd" id="11_hlcqn"]
 [ext_resource type="AudioStream" uid="uid://byiutoo0yk0pg" path="res://sound/soundreality-door-knocking-175163.mp3" id="11_v3ojx"]
@@ -21,6 +25,38 @@ animations = [{
 }],
 "loop": false,
 "name": &"Andre",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_p6qvs")
+}],
+"loop": true,
+"name": &"Andre_excited",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_0coyo")
+}],
+"loop": true,
+"name": &"Andre_mad",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_p6qvs")
+}],
+"loop": true,
+"name": &"Andre_sad",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_bc3cr")
+}],
+"loop": true,
+"name": &"Andre_surprised",
 "speed": 0.0
 }, {
 "frames": [{
