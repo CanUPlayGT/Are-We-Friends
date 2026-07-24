@@ -5,7 +5,7 @@ var id : int
 var event : String
 var speaker : String
 var line : String
-var frame : int
+var expression : String
 var option_1 : String
 var jump_to_1 : int
 var option_2 : String

@@ -9,7 +9,7 @@ enum header{
 	event,
 	speaker,
 	line,
-	frame,
+	expression,
 	option_1,
 	jump_to_1,
 	option_2,
@@ -50,7 +50,7 @@ func get_dialogue_line(index : int ) -> DialogueLine:
 	dialogue_line.event = row[header.event] as String
 	dialogue_line.speaker = row[header.speaker] as String
 	dialogue_line.line = row[header.line] as String
-	dialogue_line.frame = row[header.frame] as int
+	dialogue_line.expression = row[header.expression] as String
 	dialogue_line.option_1 = row[header.option_1] as String
 	dialogue_line.jump_to_1 = row[header.jump_to_1] as int
 	dialogue_line.option_2 = row[header.option_2] as String
@@ -79,9 +79,10 @@ func load_dialogue_csv(file : FileAccess) -> Array :
 	var line := []
 	while file.get_position() < file.get_length():
 		#print("position: %s, length: %s" % [file.get_position(), file.get_length()])
+		
 		#don't retrieve line that has no ID
-		line = file.get_csv_line()
 		#print_debug(line)
+		line = file.get_csv_line()
 		if line[header.id] == "":
 			continue
 			

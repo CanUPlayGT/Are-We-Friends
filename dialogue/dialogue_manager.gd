@@ -84,7 +84,7 @@ func _parse_event() -> void:
 				_jump_to(999)
 				SignalBus.ending_triggered.emit(1)
 			"[Screen_Shake]":
-				pass
+				SignalBus.screenshake_triggered.emit()
 				
 
 	

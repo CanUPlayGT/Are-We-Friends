@@ -13,8 +13,12 @@ func hide_portrait() -> void:
 func on_dialogue_changed(dialogue_line: DialogueLine) -> void:
 	portrait.visible = true
 	
-	portrait.animation = dialogue_line.speaker
-		
+	
+	if dialogue_line.expression: 
+		portrait.animation = dialogue_line.speaker + "_" + dialogue_line.expression.to_lower()
+	else: portrait.animation = dialogue_line.speaker
+	#print(dialogue_line.speaker + "_" + dialogue_line.expression.to_lower())
+	#print(portrait.animation)
 	if previous_speaker != dialogue_line.speaker:
 		var duration := 0.25
 		var slide_xoffset := -35

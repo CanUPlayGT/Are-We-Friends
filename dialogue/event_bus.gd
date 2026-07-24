@@ -8,5 +8,6 @@ signal hide_portrait_triggered
 signal branching_triggered(dl : DialogueLine)
 signal ending_triggered(ending_id : int)
 signal sfx_triggered(sfx_name : String)
+signal screenshake_triggered()
 
 signal choice_chosen(jump_to: int, btn_index : int)
