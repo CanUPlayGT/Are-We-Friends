@@ -1,5 +1,7 @@
 Are we Friend?
 
+A prototype of visual novel game made using Godot. With CSV dialogue editable using spreadsheet editor or plain notepad. Has typewriter effects, speech pauses, branching choice, and multiple endings. Story is written in Indonesian.
+
 GITHUB REPOSITORY:
 https://github.com/CanUPlayGT/Are-We-Friends
 
@@ -8,4 +10,5 @@ I use LLM and it's strictly used to ask questions related to programming concept
 
 Try it on your browser: <br/>
 https://arewefriends-eqo.pages.dev/
- 
+
+ All visual and audio assets belong to their respective owners
