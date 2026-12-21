@@ -1,4 +1,4 @@
-Are we Friend?
+# Are we Friends?
 
 <img src="https://lonegamedeveloper.neocities.org/GIFs/my-visual-novel-prototype.gif" alt="working gameplay"/>
 
