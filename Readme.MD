@@ -1,5 +1,7 @@
 Are we Friend?
 
+<img src="https://lonegamedeveloper.neocities.org/GIFs/my-visual-novel-prototype.gif" alt="working gameplay" width="200"/>
+
 A prototype of visual novel game made using Godot. With CSV dialogue editable using spreadsheet editor or plain notepad. Has typewriter effects, speech pauses, branching choice, and multiple endings. Story is written in Indonesian.
 
 GITHUB REPOSITORY:
